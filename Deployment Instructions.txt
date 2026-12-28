@@ -1,0 +1,55 @@
+# How to deploy;
+
+Firstly, prepare your raspberry pi, this temp monitor uses a digital LED s you will need to connect the following to your red digital LED 
+
+We used a gravity digital red LED module
+
+Physical pin 1 on the rasp pi -> Red (3.3V power)
+Physical pin 6 on rasp pi -> GND
+Physical pin 11 -> GPIO17 (Signal, listed in python script)
+
+
+
+
+------------
+Once you are into your raspberry pi, open up the terminal and run 
+
+sudo apt install python3 python3-flask python3-matplotlib python3-gpiozero
+
+This installs flask, matplotlib and gpiozero
+
+What is flask? The local website hoster
+Matplotlib? The graph plotter
+Gpiozero? Lets the raspberry pi communicate with the red LED
+
+
+-----------
+Transfer the project files onto the pi if you haven't already 
+Then put them in your home directory or wherever you please (please note youll need to change the python scripts if this is the case, if you don't it wont work)
+
+----------
+
+You will now need to run each script and ensure they work, 
+You have been provided with a red LED test. 
+
+---------
+This is completely optional but if you do want to use the temperature monitor and make it run at all times, you will need to do the following:
+
+Create system service files
+Set correct username and script paths
+Enable and then start the services 
+--------
+You will need the pi's ip for this next part;
+Run hostname -I 
+This is your privateipv4 address which will run the dashboard
+Open http://YOUR.PI.IP.HERE:5000
+
+Do not type in https, it is not hosted on https
+
+
+Why 5000? That's the port that flask runs on.
+
+
+Now, verify is in working order, then you will need to phsycially restart the pi. 
+Ensure processes are running and that temperature readings are actively refreshed on the dashboard.
+ 
